@@ -1,0 +1,529 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kalbini Onarıyorum</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: one full-screen night sky; a broken heart hangs above, a glass jar catches falling pieces below; screens float over the sky as paper notes. Single dark world by choice. */
+:root{
+  --night:#170c29; --night-2:#2a1442; --plum:#4b1c52;
+  --rose:#ff5d8f; --rose-deep:#d93a70; --blush:#ffb8cc; --gold:#ffd27a;
+  --ink:#fff3f7; --muted:#cdb6da;
+  --paper:#fff4ec; --paper-ink:#4a2140; --paper-line:#f1d3d8;
+  --display:'Yeseva One', Georgia, 'Times New Roman', serif;
+  --body:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --hand:'Caveat', 'Segoe Script', 'Bradley Hand', cursive;
+  color-scheme:dark;
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{position:relative;width:100%;height:100%;overflow:hidden;
+  background:radial-gradient(ellipse 120% 70% at 50% 115%, var(--plum) 0%, var(--night-2) 45%, var(--night) 85%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px;
+  background:rgba(23,12,41,.35);z-index:5}
+.card{position:relative;width:100%;max-width:440px;max-height:100%;overflow-y:auto;
+  background:var(--paper);color:var(--paper-ink);border-radius:6px;
+  padding:28px 26px 26px;box-shadow:0 20px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.4) inset;
+  background-image:repeating-linear-gradient(to bottom, transparent 0 31px, var(--paper-line) 31px 32px);
+  background-position:0 14px;
+  transform:rotate(-1.2deg);animation:drop .7s cubic-bezier(.2,.9,.25,1.2) both}
+.card::before{content:"";position:absolute;top:-10px;left:50%;width:88px;height:22px;transform:translateX(-50%) rotate(2deg);
+  background:rgba(255,184,204,.75);border-radius:2px}
+@keyframes drop{from{transform:translateY(30px) rotate(3deg);opacity:0}to{transform:rotate(-1.2deg);opacity:1}}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;color:var(--rose-deep);line-height:1.1}
+h1{font-size:clamp(2rem, 8vw, 2.6rem)}
+h2{font-size:clamp(1.6rem, 6.5vw, 2.1rem)}
+.hand{font-family:var(--hand);font-size:1.55rem;line-height:32px;margin:0}
+.lead{font-family:var(--hand);font-size:1.6rem;line-height:32px;margin:10px 0 6px}
+.rules{list-style:none;padding:0;margin:14px 0 22px;display:grid;gap:10px;font-size:.98rem;line-height:1.45}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules svg{flex:none;margin-top:2px}
+.stack{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.btn{font:800 1.05rem/1 var(--body);letter-spacing:.02em;border:0;border-radius:999px;padding:15px 30px;cursor:pointer;
+  background:linear-gradient(180deg, var(--rose) 0%, var(--rose-deep) 100%);color:#fff;
+  box-shadow:0 8px 22px rgba(217,58,112,.45), 0 -2px 0 rgba(0,0,0,.12) inset;transition:transform .18s ease, box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--paper-ink);box-shadow:0 0 0 2px var(--paper-line) inset}
+.btn.small{font-size:.9rem;padding:11px 20px}
+
+#hud{position:absolute;top:14px;left:max(16px, env(safe-area-inset-left, 0px));right:max(16px, env(safe-area-inset-right, 0px));
+  display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:3}
+.pill{display:flex;gap:10px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blush)}
+.dots{display:flex;gap:5px}
+.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,184,204,.22);transition:background .3s, transform .3s}
+.dots i.on{background:var(--rose);transform:scale(1.15);box-shadow:0 0 8px var(--rose)}
+.tip{font-size:.8rem;color:var(--muted);font-weight:600}
+
+#note{position:absolute;left:50%;bottom:190px;z-index:4;width:min(86%, 360px);pointer-events:none;
+  background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:12px 18px 14px;text-align:center;
+  font-family:var(--hand);font-size:1.6rem;line-height:1.15;box-shadow:0 12px 30px rgba(0,0,0,.4);
+  opacity:0;transform:translate(-50%, 16px) rotate(1deg) scale(.96);transition:opacity .35s ease, transform .45s cubic-bezier(.2,.9,.25,1.3)}
+#note.show{opacity:1;transform:translate(-50%,0) rotate(-1deg) scale(1)}
+#note small{display:block;font-family:var(--body);font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep);margin-bottom:4px}
+#hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);z-index:4;pointer-events:none;
+  font-size:.85rem;font-weight:700;color:#cfc3e6;opacity:0;transition:opacity .3s}
+#hint.show{opacity:1}
+
+.letter{display:grid;gap:0;margin:12px 0 18px;padding:0;list-style:none}
+.letter li{font-family:var(--hand);font-size:1.45rem;line-height:32px}
+.sign{font-family:var(--hand);font-size:1.5rem;text-align:right;margin:0 0 14px;color:var(--rose-deep)}
+.ask-row{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;min-height:64px}
+#yes{transition:transform .25s cubic-bezier(.2,.9,.25,1.4)}
+#no.runner{position:fixed;z-index:20;transition:left .28s cubic-bezier(.2,.9,.25,1.2), top .28s cubic-bezier(.2,.9,.25,1.2);background:var(--paper)}
+
+#love .big{font-family:var(--display);font-size:clamp(2.4rem, 11vw, 4rem);color:var(--ink);text-shadow:0 0 30px rgba(255,93,143,.8);margin:0;line-height:1.05;text-wrap:balance}
+#love .sub{font-family:var(--hand);font-size:1.7rem;color:var(--blush);max-width:26ch;margin:0;line-height:1.15}
+#love{background:transparent;align-items:flex-end;padding-block:24px 48px}
+
+@media (max-width: 480px), (max-height: 720px){
+  .card{padding:22px 18px 20px}
+  .letter{margin:8px 0 10px}
+  .letter li{font-size:1.25rem;line-height:26px}
+  .sign{font-size:1.3rem;margin-bottom:8px}
+  .ask-row{min-height:56px}
+  h2{font-size:1.6rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .card,#note,.btn,#yes{animation:none!important;transition:none!important}
+}
+</style>
+
+<div id="app">
+  <canvas id="cv" aria-label="Oyun alanı: düşen kalp parçalarını kavanozla yakala"></canvas>
+
+  <div id="hud" hidden>
+    <div class="pill"><span id="count"></span><span class="dots" id="dots"></span></div>
+    <span class="tip">Sürükle ya da ← →</span>
+  </div>
+  <div id="note" role="status" aria-live="polite"><small id="noteNum">Parça 1</small><span id="noteText"></span></div>
+  <div id="hint" aria-live="polite"></div>
+
+  <section class="screen" id="intro">
+    <div class="card">
+      <div class="stack">
+        <h1>benim için oynar mısınn</h1>
+        <p class="lead" id="introLead">aşkım sadece kısa bir süre</p>
+      </div>
+      <ul class="rules">
+        <li><svg width="20" height="20" viewBox="-1.2 -1 2.4 2.2" aria-hidden="true"><path d="M0-.4C-.25-.95-1.1-.95-1.05-.3-1 .25-.4.55 0 1 .4.55 1 .25 1.05-.3 1.1-.95.25-.95 0-.4Z" fill="#ff5d8f"/></svg><span>gökyüzünden düşen kalp parçalarını cam kavanozla yakala</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="5" fill="#8a7aa3"/><circle cx="14" cy="11" r="6" fill="#8a7aa3"/><circle cx="18" cy="15" r="4" fill="#8a7aa3"/></svg><span>gri kırgınlık bulutlarından kaç onlar seni kıskanan arkadaşların</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="#ffd27a"/></svg><span>her kalpte senin için bir not var.parçaları topla.</span></li>
+      </ul>
+      <div class="stack"><button class="btn" id="start">Başla</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="ask" hidden>
+    <div class="card">
+      <h2 id="askTitle">Sevgilim,</h2>
+      <ul class="letter" id="letter"></ul>
+      <p class="sign" id="sign">aşkın beratt</p>
+      <div class="stack">
+        <h2>Beni affeder misin?</h2>
+        <div class="ask-row">
+          <button class="btn" id="yes">Evet</button>
+          <button class="btn ghost" id="no">Hayır</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="wait" hidden>
+    <div class="card">
+      <div class="stack">
+        <h2>Anlıyorum</h2>
+        <p class="hand">peki aşkım o halde beklerim ben de ama seni seviyom hem de çok</p>
+        <button class="btn" id="back">Geri dön</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="love" hidden>
+    <div class="stack">
+      <p class="big">Seni çok seviyorum</p>
+      <p class="sub">Bir daha kalbini kırmamak için elimden geleni yapacağım.</p>
+      <button class="btn ghost small" id="again" style="color:var(--blush);box-shadow:0 0 0 2px rgba(255,184,204,.4) inset">Baştan oyna</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ====== Kişiselleştirme ====== */
+const NAME = "Sevgilim";          // onun adı ya da ona hitabın
+const FROM = "aşkın beratt";   // imzan
+const NOTES = [
+  "seni kırdığım için gerçekten çok üzgünüm.",
+  "gülüşün en sevdiğim şey. onu soldurmak istemezdim.",
+  "seni üzen şeyi anlıyorum ve önemsiyorum.",
+  "seni daha iyi dinlemeyi öğrencem söz.",
+  "aşkım seni çok seviyorum ya of",
+  "paddin paddin paddin",
+  "seni seviyom meow"
+];
+/* ============================= */
+
+const N = NOTES.length;
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W = 0, H = 0, DPR = 1;
+let state = 'intro', time = 0, last = 0;
+let stars = [], items = [], parts = [];
+let pieces = 0, filled = new Array(N).fill(0);
+let px = 0, tx = 0, slowT = 0, shakeT = 0, spawnT = 0.6, mendT = 0, crackA = 1, jarA = 1;
+let keys = {left:false, right:false};
+let fountainT = 0;
+
+$('introLead').textContent = NAME + ", senin için küçük bir oyun yaptım.";
+$('askTitle').textContent = NAME + ",";
+$('sign').textContent = FROM;
+$('dots').innerHTML = '<i></i>'.repeat(N);
+if (matchMedia('(pointer: coarse)').matches) document.querySelector('.tip').textContent = 'Parmağınla sürükle';
+
+/* crack geometry, fixed so it doesn't flicker */
+const cracks = [];
+for (let i = 0; i < N; i++) {
+  const a = -Math.PI/2 + i * 2*Math.PI/N, pts = [[0,0]];
+  for (let k = 1; k <= 6; k++) {
+    const r = k/6 * 1.35, j = (Math.random()-.5) * 0.28;
+    pts.push([Math.cos(a + j/k*2) * r, Math.sin(a + j/k*2) * r]);
+  }
+  cracks.push(pts);
+}
+
+function resize(){
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  const r = cv.getBoundingClientRect();
+  W = r.width; H = r.height;
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  const n = Math.round(W*H/4200);
+  stars = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H*0.85, r:Math.random()*1.4+0.3, ph:Math.random()*6.28, sp:0.6+Math.random()*1.6}));
+  if (!px) { px = tx = W/2; }
+  px = Math.min(Math.max(px, 40), W-40); tx = Math.min(Math.max(tx, 40), W-40);
+}
+window.addEventListener('resize', resize);
+
+function heartPath(c){
+  c.beginPath();
+  c.moveTo(0,-0.4);
+  c.bezierCurveTo(-0.25,-0.95,-1.1,-0.95,-1.05,-0.3);
+  c.bezierCurveTo(-1.0,0.25,-0.4,0.55,0,1.0);
+  c.bezierCurveTo(0.4,0.55,1.0,0.25,1.05,-0.3);
+  c.bezierCurveTo(1.1,-0.95,0.25,-0.95,0,-0.4);
+  c.closePath();
+}
+function rrect(x,y,w,h,r){
+  ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+}
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+
+function heartPose(){
+  const m = Math.min(W,H);
+  const a = {cx:W/2, cy:Math.max(96, H*0.22), s:m*0.11};
+  const b = {cx:W/2, cy:H*0.44, s:m*0.21};
+  if (state === 'intro' || state === 'play') return a;
+  if (state === 'mend') { const p = ease(Math.min(1, mendT/1.8)); return {cx:W/2, cy:a.cy+(b.cy-a.cy)*p, s:a.s+(b.s-a.s)*p}; }
+  if (state === 'love') return {cx:W/2, cy:H*0.36, s:m*0.24};
+  return b;
+}
+
+function drawBigHeart(){
+  const {cx, cy, s} = heartPose();
+  const done = filled.reduce((a,b)=>a+b,0)/N;
+  let beat = 1;
+  if (state === 'ask' || state === 'love' || state === 'wait' || (state==='mend' && mendT>1.8)) {
+    const p = Math.pow(Math.max(0, Math.sin(time*Math.PI*2*1.15)), 6);
+    beat = 1 + (reduced ? 0 : 0.07*p);
+  } else beat = 1 + Math.sin(time*2)*0.012;
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s*beat, s*beat);
+
+  // halo
+  const g = ctx.createRadialGradient(0,0,0.2,0,0,2.4);
+  g.addColorStop(0, `rgba(255,93,143,${0.08+0.35*done})`); g.addColorStop(1,'rgba(255,93,143,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0,0,2.4,0,Math.PI*2); ctx.fill();
+
+  heartPath(ctx);
+  ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill();
+  ctx.setLineDash([0.08,0.07]); ctx.lineWidth = 1.6/s; ctx.strokeStyle = 'rgba(255,184,204,0.5)'; ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.save(); heartPath(ctx); ctx.clip();
+  const fg = ctx.createLinearGradient(0,-0.9,0,1);
+  fg.addColorStop(0,'#ff9dbb'); fg.addColorStop(0.55,'#ff5d8f'); fg.addColorStop(1,'#c92f63');
+  for (let i = 0; i < N; i++) {
+    if (filled[i] <= 0) continue;
+    const a0 = -Math.PI/2 + i*2*Math.PI/N, a1 = a0 + 2*Math.PI/N;
+    ctx.globalAlpha = filled[i];
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,1.6,a0-0.004,a1+0.004); ctx.closePath();
+    ctx.fillStyle = fg; ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // gloss
+  if (done > 0) {
+    ctx.fillStyle = `rgba(255,255,255,${0.22*done})`;
+    ctx.beginPath(); ctx.ellipse(-0.5,-0.45,0.22,0.12,-0.6,0,Math.PI*2); ctx.fill();
+  }
+  // cracks
+  if (crackA > 0.01) {
+    ctx.strokeStyle = `rgba(23,12,41,${0.85*crackA})`; ctx.lineWidth = 2.4/s; ctx.lineJoin='round';
+    for (const pts of cracks) { ctx.beginPath(); pts.forEach(([x,y],k)=> k?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); }
+  }
+  ctx.restore();
+  if (done >= 1 && crackA < 0.5) { heartPath(ctx); ctx.lineWidth = 2/s; ctx.strokeStyle = 'rgba(255,220,230,0.7)'; ctx.stroke(); }
+  ctx.restore();
+}
+
+function drawPiece(it){
+  ctx.save(); ctx.translate(it.x, it.y); ctx.rotate(it.rot); const s = it.size; ctx.scale(s,s);
+  ctx.shadowColor = 'rgba(255,93,143,0.9)'; ctx.shadowBlur = 16;
+  heartPath(ctx);
+  const g = ctx.createLinearGradient(0,-0.9,0,1); g.addColorStop(0,'#ffb0c8'); g.addColorStop(1,'#e2416f');
+  ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
+  ctx.beginPath(); ctx.moveTo(0.05,-0.42); ctx.lineTo(-0.18,-0.1); ctx.lineTo(0.14,0.22); ctx.lineTo(-0.04,0.55);
+  ctx.strokeStyle = 'rgba(23,12,41,0.7)'; ctx.lineWidth = 0.11; ctx.lineJoin='round'; ctx.stroke();
+  ctx.restore();
+}
+function drawCloud(it){
+  ctx.save(); ctx.translate(it.x, it.y); ctx.globalAlpha = it.alpha ?? 1;
+  ctx.fillStyle = '#7c6c96';
+  ctx.beginPath(); ctx.arc(-12,4,11,0,7); ctx.arc(2,-3,14,0,7); ctx.arc(15,5,10,0,7); ctx.arc(2,8,11,0,7); ctx.fill();
+  ctx.fillStyle = '#9a8bb2'; ctx.beginPath(); ctx.arc(0,-6,8,0,7); ctx.fill();
+  ctx.strokeStyle = '#ffd27a'; ctx.lineWidth = 2.2; ctx.lineJoin='round';
+  ctx.beginPath(); ctx.moveTo(2,14); ctx.lineTo(-3,22); ctx.lineTo(3,22); ctx.lineTo(-2,30); ctx.stroke();
+  ctx.restore();
+}
+function jarTop(){ return H - 112; }
+function drawJar(){
+  if (jarA <= 0.01) return;
+  const w = 66, h = 74, y = jarTop();
+  let sx = 0; if (shakeT > 0 && !reduced) sx = Math.sin(time*70)*5*shakeT;
+  ctx.save(); ctx.globalAlpha = jarA; ctx.translate(px+sx, y);
+  // glow beneath
+  const g = ctx.createRadialGradient(0,h,4,0,h,70); g.addColorStop(0,'rgba(255,210,122,0.25)'); g.addColorStop(1,'rgba(255,210,122,0)');
+  ctx.fillStyle = g; ctx.fillRect(-80,h-40,160,80);
+  // hearts inside
+  for (let i = 0; i < pieces; i++) {
+    const col = i%3, row = Math.floor(i/3);
+    ctx.save(); ctx.translate(-17+col*17 + (row%2?8:0), h-14-row*15); ctx.rotate((i%2?0.3:-0.25)); ctx.scale(7,7);
+    heartPath(ctx); ctx.fillStyle = '#ff5d8f'; ctx.shadowColor='#ff5d8f'; ctx.shadowBlur=10; ctx.fill(); ctx.restore();
+  }
+  // glass
+  rrect(-w/2, 0, w, h, 16);
+  ctx.fillStyle = slowT>0 ? 'rgba(160,150,190,0.18)' : 'rgba(255,255,255,0.09)'; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,232,240,0.75)'; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)'; rrect(-w/2+8, 12, 5, h-30, 3); ctx.fill();
+  // rim
+  rrect(-w/2-5, -7, w+10, 11, 5); ctx.fillStyle = '#ffd27a'; ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(-w/2-3, 0, w+6, 2);
+  ctx.restore();
+}
+
+function burst(x, y, n, hearts){
+  if (reduced) n = Math.ceil(n/3);
+  for (let i = 0; i < n; i++) {
+    const a = Math.random()*Math.PI*2, v = 60+Math.random()*220;
+    parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v-80, life:0, max:0.8+Math.random()*0.8,
+      size: hearts ? 4+Math.random()*6 : 1.5+Math.random()*2.5, heart:hearts && Math.random()<0.7,
+      color: ['#ff5d8f','#ffb8cc','#ffd27a','#ffffff'][Math.floor(Math.random()*4)], rot:Math.random()*6});
+  }
+}
+
+function spawn(){
+  const cloud = pieces > 0 && Math.random() < 0.27;
+  items.push({
+    type: cloud ? 'cloud' : 'piece',
+    x: 30 + Math.random()*(W-60), y: -30,
+    vy: cloud ? 130+Math.random()*70 + pieces*6 : 105+Math.random()*60 + pieces*9,
+    sway: Math.random()*6.28, rot: 0, size: 13, alpha:1
+  });
+}
+
+let noteTimer, hintTimer;
+function showNote(i){
+  $('noteNum').textContent = `Parça ${i+1} / ${N}`;
+  $('noteText').textContent = NOTES[i];
+  const n = $('note'); n.classList.remove('show'); void n.offsetWidth; n.classList.add('show');
+  clearTimeout(noteTimer); noteTimer = setTimeout(()=>n.classList.remove('show'), 2800);
+}
+function showHint(t){
+  const h = $('hint'); h.textContent = t; h.classList.add('show');
+  clearTimeout(hintTimer); hintTimer = setTimeout(()=>h.classList.remove('show'), 1400);
+}
+function updateHud(){
+  $('count').textContent = `${pieces} / ${N}`;
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on', i<pieces));
+}
+
+function update(dt){
+  time += dt;
+  for (let i = 0; i < N; i++) if (i < pieces && filled[i] < 1) filled[i] = Math.min(1, filled[i] + dt*1.8);
+  if (slowT > 0) slowT -= dt;
+  if (shakeT > 0) shakeT -= dt*2;
+
+  if (state === 'play') {
+    if (keys.left) tx -= 460*dt;
+    if (keys.right) tx += 460*dt;
+    tx = Math.min(Math.max(tx, 40), W-40);
+    px += (tx - px) * Math.min(1, dt * (slowT > 0 ? 4 : 14));
+
+    spawnT -= dt;
+    if (spawnT <= 0) { spawn(); spawnT = Math.max(0.55, 1.0 - pieces*0.05) + Math.random()*0.35; }
+
+    const jy = jarTop();
+    for (let i = items.length-1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.vy*dt; it.sway += dt*2;
+      it.x += Math.sin(it.sway)*(it.type==='piece'?28:12)*dt;
+      it.rot = Math.sin(it.sway)*0.35;
+      if (it.y >= jy-8 && it.y <= jy+26 && Math.abs(it.x - px) < 40) {
+        items.splice(i,1);
+        if (it.type === 'piece') {
+          const idx = pieces; pieces++; updateHud(); showNote(idx); burst(px, jy, 22, true);
+          if (pieces >= N) finish();
+        } else {
+          slowT = 1.3; shakeT = 1; burst(px, jy, 10, false); showHint('Kırgınlık bulutu! Kavanoz biraz yavaşladı.');
+        }
+        continue;
+      }
+      if (it.y > H + 40) items.splice(i,1);
+    }
+  } else if (state === 'mend') {
+    mendT += dt;
+    crackA = Math.max(0, 1 - mendT/1.6);
+    jarA = Math.max(0, 1 - mendT/0.8);
+    for (const it of items) { it.y += it.vy*dt; it.alpha = Math.max(0, (it.alpha??1) - dt*2); }
+    items = items.filter(it => it.alpha > 0);
+    if (mendT > 1.8 && mendT - dt <= 1.8) { const p = heartPose(); burst(p.cx, p.cy, 60, true); }
+    if (mendT > 3.0) showAsk();
+  } else if (state === 'love') {
+    fountainT -= dt;
+    if (fountainT <= 0) {
+      fountainT = reduced ? 0.5 : 0.07;
+      parts.push({x:Math.random()*W, y:H+10, vx:(Math.random()-.5)*40, vy:-(90+Math.random()*120), life:0, max:5,
+        size:6+Math.random()*10, heart:true, color:['#ff5d8f','#ffb8cc','#ffd27a'][Math.floor(Math.random()*3)], rot:(Math.random()-.5)*0.6, float:true});
+    }
+  }
+
+  for (let i = parts.length-1; i >= 0; i--) {
+    const p = parts[i]; p.life += dt;
+    if (p.life > p.max || p.y < -40) { parts.splice(i,1); continue; }
+    p.x += p.vx*dt; p.y += p.vy*dt;
+    if (!p.float) { p.vy += 380*dt; p.vx *= 0.99; } else { p.x += Math.sin(time*2 + p.rot*10)*20*dt; }
+  }
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for (const s of stars) {
+    const a = 0.35 + 0.65*(0.5+0.5*Math.sin(time*s.sp + s.ph));
+    ctx.globalAlpha = reduced ? 0.7 : a; ctx.fillStyle = '#fff1f6';
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 7); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  drawBigHeart();
+  for (const it of items) it.type === 'piece' ? (ctx.globalAlpha = it.alpha ?? 1, drawPiece(it), ctx.globalAlpha = 1) : drawCloud(it);
+  if (state === 'play' || state === 'mend') drawJar();
+  for (const p of parts) {
+    const a = 1 - p.life/p.max; ctx.globalAlpha = Math.max(0, p.float ? Math.min(1, a*2) : a);
+    if (p.heart) { ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.scale(p.size/2, p.size/2); heartPath(ctx); ctx.fillStyle = p.color; ctx.fill(); ctx.restore(); }
+    else { ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,7); ctx.fill(); }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function loop(ts){
+  const dt = Math.min(0.05, (ts - last)/1000 || 0); last = ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+
+/* ---- flow ---- */
+function startGame(){
+  state = 'play'; pieces = 0; filled.fill(0); items = []; parts = []; crackA = 1; jarA = 1; mendT = 0; spawnT = 0.5;
+  px = tx = W/2; updateHud();
+  ['intro','ask','love','wait'].forEach(id => $(id).hidden = true);
+  resetNo();
+  $('hud').hidden = false; cv.focus?.();
+}
+function finish(){
+  state = 'mend'; mendT = 0; $('hud').hidden = true;
+  setTimeout(()=>$('note').classList.remove('show'), 1200);
+}
+function showAsk(){
+  state = 'ask';
+  $('letter').innerHTML = '';
+  NOTES.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('letter').appendChild(li); });
+  $('ask').hidden = false;
+}
+
+/* the playful "Hayır" button: dodges a few times, then gently gives her the choice */
+const noLabels = ['Hayır','Emin misin?','Bir daha düşün','Lütfen?','Kalbim kırılacak','Henüz değil'];
+let dodges = 0, yesScale = 1;
+const no = $('no'), yes = $('yes');
+function dodge(e){
+  if (dodges >= noLabels.length-1) return;
+  if (e) e.preventDefault();
+  dodges++;
+  const r = no.getBoundingClientRect();
+  if (!no.classList.contains('runner')) {
+    document.body.appendChild(no);
+    no.classList.add('runner'); no.style.left = r.left+'px'; no.style.top = r.top+'px';
+    void no.offsetWidth;
+  }
+  no.textContent = noLabels[dodges];
+  const bw = no.offsetWidth, bh = no.offsetHeight, m = 20;
+  let nx, ny, tries = 0;
+  do {
+    nx = m + Math.random()*(innerWidth - bw - 2*m);
+    ny = m + Math.random()*(innerHeight - bh - 2*m);
+    tries++;
+  } while (tries < 20 && Math.hypot(nx - r.left, ny - r.top) < 140);
+  no.style.left = nx+'px'; no.style.top = ny+'px';
+  yesScale = Math.min(1.7, yesScale + 0.13); yes.style.transform = `scale(${yesScale})`;
+}
+no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(); });
+no.addEventListener('pointerdown', e => { if (dodges < noLabels.length-1) dodge(e); });
+no.addEventListener('click', e => {
+  if (dodges < noLabels.length-1) { dodge(e); return; }
+  $('ask').hidden = true; no.hidden = true; state = 'wait'; $('wait').hidden = false;
+});
+function resetNo(){
+  dodges = 0; yesScale = 1; yes.style.transform = '';
+  no.textContent = noLabels[0]; no.classList.remove('runner'); no.classList.add('ghost'); no.hidden = false;
+  no.style.left = no.style.top = '';
+  document.querySelector('#ask .ask-row').appendChild(no);
+}
+yes.addEventListener('click', () => {
+  state = 'love'; $('ask').hidden = true; no.hidden = true; $('love').hidden = false;
+  const p = heartPose(); burst(p.cx, p.cy, 90, true);
+});
+$('back').addEventListener('click', () => { $('wait').hidden = true; resetNo(); state = 'ask'; $('ask').hidden = false; });
+$('start').addEventListener('click', startGame);
+$('again').addEventListener('click', startGame);
+
+/* controls */
+function pointTo(e){ if (state !== 'play') return; const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; }
+cv.addEventListener('pointerdown', e => { pointTo(e); cv.setPointerCapture?.(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) pointTo(e); });
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') { keys.left = true; if (state==='play') e.preventDefault(); }
+  if (e.key === 'ArrowRight' || e.key === 'd') { keys.right = true; if (state==='play') e.preventDefault(); }
+});
+addEventListener('keyup', e => {
+  if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+  if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+});
+
+resize();
+requestAnimationFrame(loop);
+</script>
+
+</body></html>
